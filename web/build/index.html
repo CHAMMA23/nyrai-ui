@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2cb2c7" />
+    <title>NYRA-I — Interface</title>
+    <script>
+      // One-time rename of saved UI preferences from the old namespace (runs before the app reads them).
+      try {
+        var legacy = ['nv', 'mrz'].join('');
+        Object.keys(localStorage).forEach(function (key) {
+          var next = key.split(legacy).join('nyrai').split(legacy.toUpperCase()).join('NYRAI');
+          if (next === key) return;
+          if (localStorage.getItem(next) === null) localStorage.setItem(next, localStorage.getItem(key));
+          localStorage.removeItem(key);
+        });
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-aQDHMuLJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnGKGUPY.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

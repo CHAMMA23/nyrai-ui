@@ -1,0 +1,74 @@
+{
+  "currency": "USD",
+  "sale": {
+    "enabled": false,
+    "percent": 0,
+    "label": "SALE",
+    "endsAt": 0
+  },
+  "packages": [
+    {
+      "id": "7080564",
+      "coins": 400,
+      "price": 4.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7080568",
+      "coins": 800,
+      "price": 8.0,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7080573",
+      "coins": 1400,
+      "price": 13.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7080574",
+      "coins": 2200,
+      "price": 20.78,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7154821",
+      "coins": 3000,
+      "price": 27.8,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7154841",
+      "coins": 4000,
+      "price": 34.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7630829",
+      "coins": 6500,
+      "price": 44.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7630830",
+      "coins": 10000,
+      "price": 74.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    },
+    {
+      "id": "7630831",
+      "coins": 17000,
+      "price": 135.99,
+      "salePrice": null,
+      "url": "https://store.nvmrz.com/category/coins"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+RegisterNUICallback('getChatColors', function(_, cb)
+    cb(lib.callback.await('ui:server:getChatColors', false) or {})
+end)
+RegisterNUICallback('setChatColor', function(id, cb)
+    cb(lib.callback.await('ui:server:setChatColor', false, id) == true)
+end)

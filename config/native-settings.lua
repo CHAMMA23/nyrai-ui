@@ -1,0 +1,72 @@
+-- FiveM's archived profile_* preferences update GTA's own settings.
+-- Only include settings exposed by FiveM's profile preference bridge.
+local settings = {}
+local function add(group, id, label, maximum, options)
+    settings[#settings + 1] = {
+        group = group,
+        id = id,
+        label = label,
+        min = 0,
+        max = maximum or 1,
+        options = options or (not maximum and { 'Off', 'On' } or nil),
+    }
+end
+add('gamepad', 'vibration', 'Controller vibration')
+add('gamepad', 'invertLook', 'Invert controller look')
+add('gamepad', 'controllerSensitivity', 'Third person aiming sensitivity', 10)
+add('gamepad', 'lookAroundSensitivity', 'Third person look sensitivity', 10)
+add('gamepad', 'fpsAimSensitivity', 'First person aiming sensitivity', 10)
+add('gamepad', 'fpsLookSensitivity', 'First person look sensitivity', 10)
+add('gamepad', 'aimDeadzone', 'Third person aim deadzone', 14)
+add('gamepad', 'fpsAimDeadzone', 'First person aim deadzone', 14)
+add('gamepad', 'aimAcceleration', 'Third person aim acceleration', 14)
+add('gamepad', 'fpsAimAcceleration', 'First person aim acceleration', 14)
+add('gamepad', 'sniperZoom', 'Allow movement when zoomed')
+add('gamepad', 'alternateHandbrake', 'Switch handbrake with duck / hydraulics')
+add('mouse', 'mouseType', 'Mouse input method', 2, { 'Raw input', 'DirectInput', 'Windows' })
+add('mouse', 'mouseOnFootScale', 'Mouse look sensitivity', 100)
+add('mouse', 'mouseWeightScale', 'Mouse smoothing', 100)
+add('mouse', 'mouseAcceleration', 'Fine aiming control')
+add('mouse', 'invertMouse', 'Invert mouse look')
+add('mouse', 'kbmToggleAim', 'Toggle aim')
+add('mouse', 'fpsDefaultAimType', 'First person aim type', 1, { 'Normal', 'Iron sights' })
+add('mouse', 'mouseDrivingScale', 'Mouse driving sensitivity', 100)
+add('mouse', 'mousePlaneScale', 'Mouse plane sensitivity', 100)
+add('mouse', 'mouseHeliScale', 'Mouse helicopter sensitivity', 100)
+add('mouse', 'mouseSubScale', 'Mouse submarine sensitivity', 100)
+add('mouse', 'invertMouseFlying', 'Invert mouse flying')
+add('mouse', 'invertMouseSub', 'Invert mouse submarine')
+add('mouse', 'mouseAutocenterCar', 'Auto-center mouse in cars', 10)
+add('mouse', 'mouseAutocenterBike', 'Auto-center mouse on bikes', 10)
+add('mouse', 'mouseAutocenterPlane', 'Auto-center mouse in aircraft', 10)
+add('audio', 'sfxVolume', 'Sound effects volume', 10)
+add('audio', 'musicVolumeInMp', 'Music volume', 10)
+add('audio', 'diagBoost', 'Dialogue boost', 10)
+add('audio', 'audioMuteOnFocusLoss', 'Mute audio when unfocused')
+add('audio', 'urAutoscan', 'Auto-scan self radio')
+add('camera', 'fpsPersistantView', 'Independent camera modes')
+add('camera', 'cameraHeight', 'Vehicle camera height', 1, { 'Low', 'High' })
+add('camera', 'fpsAutoLevel', 'First person auto-level camera')
+add('camera', 'fpsFieldOfView', 'First person field of view', 10)
+add('camera', 'fpsRagdoll', 'First person ragdoll')
+add('camera', 'fpsCombatroll', 'First person combat roll')
+add('camera', 'fpsHeadbob', 'First person head bobbing')
+add('camera', 'fpsThirdPersonCover', 'Third person when in cover')
+add('camera', 'fpsVehAutoCenter', 'First person vehicle auto-center')
+add('camera', 'hoodCamera', 'First person vehicle hood camera')
+add('camera', 'fpsRelativeVehicleCameraDrivebyAiming', 'Driveby camera relative to vehicle')
+add('display', 'subtitles', 'Subtitles')
+add('display', 'displayHud', 'GTA HUD')
+add('display', 'displayGps', 'GPS route')
+add('display', 'bigRadar', 'Expanded radar')
+add('display', 'gamma', 'Brightness', 10)
+add('display', 'safezoneSize', 'Safezone size', 10)
+add('display', 'skfx', 'Screen kill effects')
+add('display', 'measurementSystem', 'Measurement system', 1, { 'Imperial', 'Metric' })
+add('voice', 'voiceEnable', 'Voice chat')
+add('voice', 'voiceOutputVolume', 'Voice chat volume', 10)
+add('voice', 'voiceSoundVolume', 'Sound effects during voice chat', 10)
+add('voice', 'voiceMusicVolume', 'Music during voice chat', 10)
+add('voice', 'voiceMicVolume', 'Microphone volume', 10)
+add('voice', 'voiceMicSensitivity', 'Microphone sensitivity', 10)
+return settings
