@@ -5,7 +5,7 @@ local locations = require '@core.data.locations'
 
 local MAX_LOBBIES = 50
 local MIN_SLOTS, MAX_SLOTS = 2, 64
-local DEFAULT_SPAWN = vec4(-4500.0659, -4500.1006, 1201.0615, 1.2051)
+local DEFAULT_SPAWN = vec4(-6200.5, -5206.3, 936.25, 0.0)
 
 local GAMEMODES = {
     freeroam = { label = 'FREEROAM', type = 'freeroam' },

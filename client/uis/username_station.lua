@@ -1,5 +1,5 @@
 local visible = false
-local station = vec3(-4491.0, -4480.0, 1200.16)
+local station = vec3(-6184.77, -5168.55, 934.04) -- misc/username-station ped (TMF lobby)
 
 local function close()
     if not visible then
