@@ -23,6 +23,12 @@ RegisterNetEvent('core:onSetMetadata', function(key, value)
         SendNUIMessage({ action = 'setPersonalBio', data = value or '' })
     end
 end)
+-- Newly bought or granted skins appear in the K-menu weapon list without rejoining.
+RegisterNetEvent('shop:setPurchasedItems', function()
+    if LocalPlayer.state.uisReady and LocalPlayer.state.isLoaded then
+        TriggerEvent('ui:forceRefreshGlobalWeapons')
+    end
+end)
 AddEventHandler('core:onPlayerLoaded', function()
     CreateThread(function()
         while not LocalPlayer.state.uisReady or not LocalPlayer.state.isLoaded do

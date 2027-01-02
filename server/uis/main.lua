@@ -72,6 +72,11 @@ RegisterNetEvent('uis:server:spawnGlobalWeapon', function(weaponName)
     if not canUseAceWeapon(src, weaponName, weapon) then
         return core:Notify(src, 'error', 'You do not have access to this weapon.')
     end
+    -- Base weapons come out in the player's equipped locker skin.
+    if GetResourceState('shop') == 'started' then
+        local ok, skinned = pcall(function() return exports.shop:ResolveWeaponSkin(src, weaponName) end)
+        if ok and type(skinned) == 'string' and skinned ~= weaponName then weaponName = skinned end
+    end
     if core:GiveWeapon(src, weaponName, 250) ~= false then
         TriggerClientEvent('uis:equipGrantedWeapon', src, weaponName)
     end
@@ -81,7 +86,13 @@ RegisterNetEvent('uis:server:removeGlobalWeapon', function(weaponName)
     local src = source
     if type(weaponName) ~= 'string' or not Guard.rateLimit(src, 'kmenuWeapon', 6, 3000) then return end
     if not inFreeRoam(src) then return end
-    core:RemoveWeapon(src, weaponName:upper())
+    weaponName = weaponName:upper()
+    core:RemoveWeapon(src, weaponName)
+    -- The K-menu lists base names; also take back the skin that was handed out for it.
+    if GetResourceState('shop') == 'started' then
+        local ok, skinned = pcall(function() return exports.shop:ResolveWeaponSkin(src, weaponName) end)
+        if ok and type(skinned) == 'string' and skinned ~= weaponName then core:RemoveWeapon(src, skinned) end
+    end
 end)
 
 RegisterNetEvent('uis:server:removeAllGlobalWeapons', function()
